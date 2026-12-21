@@ -1272,8 +1272,13 @@ button, input, textarea, select {
 }
 
 .blog-card.is-vertical .blog-card-img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   min-height: 0;
+  background: #0d0b09;
+}
+
+.blog-card.is-vertical .blog-card-img img {
+  object-position: center 22%;
 }
 
 .blog-card-img img {
@@ -1914,12 +1919,19 @@ button, input, textarea, select {
 
   .hero-actions {
     justify-content: flex-start;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
   .hero-actions .btn {
-    flex: 1 1 140px;
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    padding: 12px 14px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
     text-align: center;
+    white-space: nowrap;
   }
 
   .hero-bottom {
@@ -2042,6 +2054,28 @@ button, input, textarea, select {
   .stats-band {
     padding: 44px 0;
   }
+  .stats-band-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+  .stat-tile {
+    padding-left: 14px;
+  }
+  .stat-tile strong {
+    font-size: 34px;
+  }
+  .stat-tile span {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+  .spotlight-quote {
+    font-size: 21px;
+    padding-left: 16px;
+    margin: 18px 0 22px;
+  }
+  .work-content {
+    padding: 22px 20px 20px;
+  }
   .works-toolbar {
     gap: 14px;
   }
@@ -2062,7 +2096,6 @@ button, input, textarea, select {
   .works-grid,
   .journal-preview-grid,
   .pillars-grid,
-  .stats-band-grid,
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -2094,17 +2127,26 @@ button, input, textarea, select {
 }
 
 @media (max-width: 400px) {
+  .hero-actions .btn {
+    padding: 11px 10px;
+    font-size: 9.5px;
+    letter-spacing: 1.2px;
+  }
+  .nav-logo-text {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 335px) {
   .hero-actions {
     flex-direction: column;
   }
   .hero-actions .btn {
+    flex: 0 0 auto;
     width: 100%;
   }
   .hero-upcoming {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .nav-logo-text {
-    font-size: 17px;
   }
 }
