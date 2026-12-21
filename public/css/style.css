@@ -1825,15 +1825,17 @@ button, input, textarea, select {
     min-height: 100svh;
     max-height: none;
     height: auto;
-    padding: 96px 20px 36px;
+    padding: 78px 18px 36px;
     justify-content: flex-start;
   }
 
   .hero-bg-name {
+    position: relative;
+    z-index: 1;
     margin: 0 auto;
     padding: 0;
     white-space: normal;
-    font-size: clamp(72px, 24vw, 132px);
+    font-size: clamp(72px, 24.5vw, 134px);
     line-height: 0.84;
     letter-spacing: -0.025em;
   }
@@ -1851,21 +1853,29 @@ button, input, textarea, select {
     bottom: auto;
     left: auto;
     transform: none;
-    width: min(92vw, 390px);
-    height: auto;
-    aspect-ratio: 4 / 4.7;
-    margin: -42px auto 0;
+    z-index: 3;
+    width: min(94vw, 400px);
+    height: clamp(320px, 50svh, 420px);
+    aspect-ratio: auto;
+    margin: clamp(-142px, -31vw, -104px) auto 0;
     overflow: hidden;
   }
 
   .hero-photo {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: 50% 18%;
+    mix-blend-mode: screen;
+    filter: contrast(1.12) brightness(1.02);
   }
 
   .hero-content-grid {
-    padding: 12px 0 0;
-    gap: 16px;
+    position: relative;
+    z-index: 6;
+    padding: 0;
+    margin-top: -10px;
+    gap: 14px;
     flex: 0 0 auto;
     justify-content: flex-start;
   }
@@ -1878,17 +1888,19 @@ button, input, textarea, select {
 
   .hero-tags-block {
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 18px;
-    padding: 12px 16px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
     border-left: 1px solid var(--line);
     border-top: 2px solid var(--gold);
   }
 
   .hero-tags-block span {
-    font-size: 10.5px;
-    letter-spacing: 2px;
+    font-size: clamp(8.5px, 2.5vw, 11px);
+    letter-spacing: clamp(0.8px, 0.35vw, 1.8px);
+    white-space: nowrap;
   }
 
   .hero-bio-block {
