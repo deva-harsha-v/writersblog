@@ -130,6 +130,8 @@
 @media (max-width: 560px) {
   .dhv-story-dock {
     bottom: 14px;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
     padding: 8px 12px;
     font-size: 10px;
     gap: 6px;
@@ -139,5 +141,13 @@
   }
   .dhv-story-return {
     padding: 32px 20px 88px;
+  }
+  .dhv-return-actions {
+    width: 100%;
+  }
+  .dhv-return-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+    padding: 10px 14px;
   }
 }
