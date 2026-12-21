@@ -40,25 +40,18 @@
           <a href="tel:<%= author.phone.replace(/\s+/g, '') %>"><%= author.phone %></a>
         </div>
 
-        <div class="footer-col footer-col-center">
-          <span class="footer-col-label">Explore</span>
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="/works">All Works (<%= siteStats.storiesCount %>)</a>
-          <a href="/blog">Journal</a>
-          <a href="/contact">Contact</a>
-        </div>
-
         <div class="footer-col footer-col-right">
           <span class="footer-col-label">Follow the Whispers</span>
-          <% author.socials.forEach((social) => { %>
-            <a
-              href="<%= social.href %>"
-              <% if (social.external) { %>target="_blank" rel="noopener noreferrer"<% } %>
-            >
-              <%= social.label %><% if (social.external) { %> ↗<% } %>
-            </a>
-          <% }); %>
+          <div class="footer-social-links">
+            <% author.socials.forEach((social) => { %>
+              <a
+                href="<%= social.href %>"
+                <% if (social.external) { %>target="_blank" rel="noopener noreferrer"<% } %>
+              >
+                <%= social.label %><% if (social.external) { %> ↗<% } %>
+              </a>
+            <% }); %>
+          </div>
         </div>
       </div>
 
