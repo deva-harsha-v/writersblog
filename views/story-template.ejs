@@ -49,6 +49,7 @@
       <div>
         <div class="st-meta-strip">
           <span class="st-pill st-pill-accent"><%= story.genre %></span>
+          <span class="st-pill"><%= story.status %></span>
           <span class="st-pill"><%= story.year %></span>
           <span class="st-pill"><%= story.chapters %> Chapters</span>
         </div>
@@ -125,6 +126,7 @@
     </div>
   </section>
 
+  <% if (storyData.characters && storyData.characters.length) { %>
   <!-- ── 02 / Characters ── -->
   <section class="st-section st-section-alt" id="characters">
     <div class="st-container">
@@ -159,6 +161,7 @@
       </div>
     </div>
   </section>
+  <% } %>
 
   <!-- ── 03 / Chapters ── -->
   <section class="st-section" id="chapters">

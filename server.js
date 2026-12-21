@@ -4,13 +4,14 @@ const path = require('path');
 
 const {
   author,
+  storyThemes,
   stories,
   blogPosts,
   blogCategories,
   blogTags,
   siteStats
 } = require('./data/siteData');
-const { storyThemes, previewSampleData } = require('./data/storyPreviewSample');
+const storyDetails = require('./data/storyDetails');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,8 +31,6 @@ function persistMessage(entry) {
     existing.unshift(entry);
     fs.writeFileSync(messagesFile, JSON.stringify(existing, null, 2), 'utf8');
   } catch (err) {
-    // Serverless environments (e.g. Vercel) have read-only filesystems;
-    // keep the message in memory and log for visibility.
     console.warn('Contact message kept in memory only:', err.message);
   }
 }
@@ -54,9 +53,10 @@ const sharedData = {
   siteStats,
   currentYear: new Date().getFullYear(),
   isStoryPage: false,
+  hideStoryDock: false,
   storyCss: null,
   pageDescription:
-    'Deva Harsha Veerla — writer, storyteller, and director crafting psychological thrillers, romance, horror, and sci-fi narratives.'
+    'Deva Harsha Veerla — writer, storyteller, and director crafting psychological thrillers, romance, horror, crime, and sci-fi narratives.'
 };
 
 // ── Core Portfolio Routes ──
@@ -94,7 +94,7 @@ app.get('/works', (req, res) => {
     title: 'Works',
     currentPage: 'works',
     filterGroups,
-    pageDescription: 'Explore all 13 visual story showcases by Deva Harsha Veerla.'
+    pageDescription: `Explore all ${stories.length} stories by Deva Harsha Veerla — complete with direct Inkitt chapter links.`
   });
 });
 
@@ -132,7 +132,7 @@ app.get('/blog', (req, res) => {
     activeCategory,
     activeTag,
     searchQuery: req.query.q || '',
-    pageDescription: 'Essays, behind-the-scenes notes, and upcoming book updates from Deva Harsha Veerla.'
+    pageDescription: 'Essays, behind-the-scenes notes, and story updates from Deva Harsha Veerla.'
   });
 });
 
@@ -180,7 +180,6 @@ app.post('/contact', (req, res) => {
   const wantsJson =
     req.accepts(['html', 'json']) === 'json' || req.xhr || req.headers['x-requested-with'] === 'fetch';
 
-  // Silently accept bots filling the honeypot field
   if (website) {
     if (wantsJson) {
       return res.json({ ok: true, message: 'Message received. Thank you for reaching out.' });
@@ -244,39 +243,26 @@ app.post('/contact', (req, res) => {
   });
 });
 
-// ── Unified Story Template Preview (for design approval before migrating all 13) ──
-app.get('/story-preview', (req, res) => {
-  const themeKey = (req.query.theme || 'thriller').toLowerCase();
-  const storyTheme = storyThemes[themeKey] || storyThemes.thriller;
-  const sampleStory = stories[0];
-  res.render('story-template', {
-    ...sharedData,
-    title: `${sampleStory.title} (Template Preview)`,
-    currentPage: 'works',
-    isStoryPage: true,
-    hideStoryDock: true,
-    storyCss: '/css/story-template.css',
-    story: sampleStory,
-    storyData: previewSampleData,
-    storyTheme,
-    isTemplatePreview: true,
-    previewThemes: Object.values(storyThemes),
-    prevStory: stories[stories.length - 1],
-    nextStory: stories[1],
-    pageDescription: sampleStory.excerpt
-  });
-});
-
-// ── Dynamic Visual Story Routes (13 handcrafted micro-sites) ──
-stories.forEach((story) => {
+// ── All 18 Unified Story Monograph Routes (genre-matched, NO preview switcher) ──
+stories.forEach((story, idx) => {
   app.get(story.route, (req, res) => {
-    res.render(story.view, {
+    const storyTheme = storyThemes[story.themeKey] || storyThemes.thriller;
+    const prevStory = stories[(idx - 1 + stories.length) % stories.length];
+    const nextStory = stories[(idx + 1) % stories.length];
+
+    res.render('story-template', {
       ...sharedData,
       title: story.title,
       currentPage: 'works',
       isStoryPage: true,
-      storyCss: story.css,
+      hideStoryDock: true,
+      isTemplatePreview: false,
+      storyCss: '/css/story-template.css',
       story,
+      storyData: storyDetails[story.slug],
+      storyTheme,
+      prevStory,
+      nextStory,
       pageDescription: story.excerpt
     });
   });

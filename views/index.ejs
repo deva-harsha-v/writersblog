@@ -30,7 +30,7 @@
       </div>
 
       <div class="hero-bottom">
-        <a href="/blog/inside-the-deep-end" class="hero-upcoming">
+        <a href="<%= author.upcoming.route %>" class="hero-upcoming">
           <span class="upcoming-label"><%= author.upcoming.label %> ↗</span>
           <strong class="upcoming-title"><%= author.upcoming.title %></strong>
         </a>
@@ -79,7 +79,7 @@
         </div>
         <div class="stat-tile">
           <strong>01</strong>
-          <span>Upcoming Novel</span>
+          <span>Ongoing Series</span>
         </div>
       </div>
     </div>
@@ -131,31 +131,31 @@
     </div>
   </section>
 
-  <!-- ═══════════════ UPCOMING SPOTLIGHT ═══════════════ -->
+  <!-- ═══════════════ LATEST ONGOING SPOTLIGHT ═══════════════ -->
   <section class="spotlight-section">
     <div class="container">
       <div class="spotlight-grid">
         <div class="reveal">
-          <span class="section-tag">Now Writing</span>
-          <h2 class="section-heading">Into <em>The Deep End</em></h2>
+          <span class="section-tag"><%= author.upcoming.label %></span>
+          <h2 class="section-heading">Enter <em><%= author.upcoming.title %></em></h2>
           <blockquote class="spotlight-quote">
             “<%= author.upcoming.tagline %>”
           </blockquote>
           <p class="section-lead" style="margin-bottom: 30px;">
-            An atmospheric supernatural mystery crafted like a wide-angle film — drifting between memory, guilt, and the terrifying quiet below the surface.
+            <%= author.upcoming.description %>
           </p>
-          <a href="/blog/inside-the-deep-end" class="btn btn-gold">Read First Notes <span aria-hidden="true">→</span></a>
+          <a href="<%= author.upcoming.route %>" class="btn btn-gold">Explore Story <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="spotlight-card reveal">
-          <span class="spotlight-card-label">Upcoming Release · 2027</span>
+          <span class="spotlight-card-label"><%= author.upcoming.status %></span>
           <h3><%= author.upcoming.title %></h3>
           <p>
-            Follow early chapter drops, character dossiers, and behind-the-scenes craft essays directly in the Writer’s Journal.
+            Part I: The Museum is live now on Inkitt with 21 chapters of survival dread, brotherhood, and buried secrets.
           </p>
           <div class="spotlight-meta">
             <span class="tag"><%= author.upcoming.genre %></span>
-            <span class="tag">In Progress</span>
+            <span class="tag">Read Free on Inkitt</span>
           </div>
         </div>
       </div>
