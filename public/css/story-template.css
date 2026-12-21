@@ -980,7 +980,7 @@ img {
    ═══════════════════════════════════════ */
 @media (max-width: 1024px) {
   .st-char-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .st-hero-grid {
     grid-template-columns: 1fr 280px;
