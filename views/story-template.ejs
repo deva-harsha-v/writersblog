@@ -1,7 +1,7 @@
 <%- include('partials/header') %>
 
 <main
-  class="st-shell"
+  class="st-shell st-theme-<%= storyTheme.key %>"
   style="--st-accent: <%= storyTheme.accent %>; --st-accent-rgb: <%= storyTheme.rgb %>;"
 >
   <div class="st-progress" id="stProgress" aria-hidden="true"></div>
