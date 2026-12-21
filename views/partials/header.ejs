@@ -24,6 +24,7 @@
 </head>
 <body class="<%= isStoryPage ? 'dhv-story-body' : 'dhv-site-body' %>" data-page="<%= currentPage %>">
   <% if (isStoryPage) { %>
+    <% if (typeof hideStoryDock === 'undefined' || !hideStoryDock) { %>
     <!-- Floating collision-free back dock for story micro-sites -->
     <div class="dhv-story-dock" role="navigation" aria-label="Portfolio navigation">
       <a href="/works" class="dhv-dock-link">
@@ -38,6 +39,7 @@
         </a>
       <% } %>
     </div>
+    <% } %>
   <% } else { %>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 

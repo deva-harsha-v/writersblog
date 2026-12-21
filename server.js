@@ -10,6 +10,7 @@ const {
   blogTags,
   siteStats
 } = require('./data/siteData');
+const { storyThemes, previewSampleData } = require('./data/storyPreviewSample');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -240,6 +241,29 @@ app.post('/contact', (req, res) => {
     formData: {},
     formErrors: {},
     formSuccess: true
+  });
+});
+
+// ── Unified Story Template Preview (for design approval before migrating all 13) ──
+app.get('/story-preview', (req, res) => {
+  const themeKey = (req.query.theme || 'thriller').toLowerCase();
+  const storyTheme = storyThemes[themeKey] || storyThemes.thriller;
+  const sampleStory = stories[0];
+  res.render('story-template', {
+    ...sharedData,
+    title: `${sampleStory.title} (Template Preview)`,
+    currentPage: 'works',
+    isStoryPage: true,
+    hideStoryDock: true,
+    storyCss: '/css/story-template.css',
+    story: sampleStory,
+    storyData: previewSampleData,
+    storyTheme,
+    isTemplatePreview: true,
+    previewThemes: Object.values(storyThemes),
+    prevStory: stories[stories.length - 1],
+    nextStory: stories[1],
+    pageDescription: sampleStory.excerpt
   });
 });
 

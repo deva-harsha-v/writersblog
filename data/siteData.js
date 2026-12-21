@@ -6,6 +6,7 @@ const author = {
   location: 'Tadepalligudem, Andhra Pradesh 534101',
   city: 'Tadepalligudem, AP',
   phone: '+91 83330 43234',
+  inkittProfile: 'https://www.inkitt.com/devaharsha',
   upcoming: {
     label: 'Upcoming Book',
     title: 'The Deep End',
@@ -14,7 +15,7 @@ const author = {
   },
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/', external: true },
-    { label: 'Inkitt', href: 'https://www.inkitt.com/', external: true },
+    { label: 'Inkitt', href: 'https://www.inkitt.com/devaharsha', external: true },
     { label: 'Works', href: '/works', external: false }
   ]
 };

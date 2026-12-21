@@ -1,0 +1,366 @@
+<%- include('partials/header') %>
+
+<main
+  class="st-shell"
+  style="--st-accent: <%= storyTheme.accent %>; --st-accent-rgb: <%= storyTheme.rgb %>;"
+>
+  <div class="st-progress" id="stProgress" aria-hidden="true"></div>
+
+  <% if (typeof isTemplatePreview !== 'undefined' && isTemplatePreview) { %>
+    <div class="st-preview-bar">
+      <span>Unified Story Template Preview — <%= storyTheme.name %> Accent</span>
+      <div class="st-preview-themes" aria-label="Preview genre accent themes">
+        <% previewThemes.forEach((t) => { %>
+          <a
+            href="/story-preview?theme=<%= t.key %>"
+            class="st-theme-chip <%= t.key === storyTheme.key ? 'is-active' : '' %>"
+          >
+            <i style="background: <%= t.accent %>;"></i><%= t.name %>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- ── Sticky Monograph Navigation ── -->
+  <nav class="st-nav" aria-label="Story navigation">
+    <div class="st-nav-inner">
+      <div class="st-nav-left">
+        <a href="/works" class="st-back-link">← All Works</a>
+        <span class="st-nav-title"><%= story.title %></span>
+      </div>
+      <ul class="st-nav-links" id="stNavLinks">
+        <li><a href="#synopsis" class="is-active">Story</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#chapters">Chapters</a></li>
+        <li><a href="#quotes">Quotes</a></li>
+        <li><a href="#journey">Arc</a></li>
+        <li><a href="#ending">Ending</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="st-hero" id="top">
+    <div class="st-hero-backdrop" style="background-image: url('<%= story.cover %>');" aria-hidden="true"></div>
+    <div class="st-hero-scrim" aria-hidden="true"></div>
+
+    <div class="st-container st-hero-grid">
+      <div>
+        <div class="st-meta-strip">
+          <span class="st-pill st-pill-accent"><%= story.genre %></span>
+          <span class="st-pill"><%= story.year %></span>
+          <span class="st-pill"><%= story.chapters %> Chapters</span>
+        </div>
+
+        <h1 class="st-title"><%= story.title %></h1>
+
+        <p class="st-author-line">By <strong><%= author.name %></strong></p>
+
+        <p class="st-tagline">“<%= story.tagline %>”</p>
+
+        <p class="st-hook"><%= storyData.hook %></p>
+
+        <div class="st-hero-actions">
+          <a
+            href="<%= story.inkittUrl || author.inkittProfile %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="st-btn st-btn-primary"
+          >
+            <%= story.inkittUrl ? 'Read on Inkitt ↗' : 'Read on Inkitt Profile ↗' %>
+          </a>
+          <a href="#synopsis" class="st-btn st-btn-ghost">Explore Story ↓</a>
+        </div>
+      </div>
+
+      <div class="st-poster-frame">
+        <img
+          src="<%= story.cover %>"
+          alt="<%= story.title %> Cover"
+          <% if (story.coverFallback) { %>onerror="this.onerror=null;this.src='<%= story.coverFallback %>';"<% } %>
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ── 01 / Synopsis & Stats ── -->
+  <section class="st-section" id="synopsis">
+    <div class="st-container">
+      <div class="st-section-head st-reveal">
+        <div>
+          <span class="st-eyebrow">01 / Synopsis</span>
+          <h2 class="st-heading"><%= storyData.synopsisHeading %></h2>
+        </div>
+      </div>
+
+      <div class="st-synopsis-grid">
+        <div class="st-reveal">
+          <% if (storyData.pullQuote) { %>
+            <blockquote class="st-pull-quote">“<%= storyData.pullQuote %>”</blockquote>
+          <% } %>
+          <div class="st-prose">
+            <% storyData.synopsis.forEach((para) => { %>
+              <p><%= para %></p>
+            <% }); %>
+          </div>
+          <% if (storyData.themes && storyData.themes.length) { %>
+            <div class="st-themes">
+              <% storyData.themes.forEach((theme) => { %>
+                <span class="st-pill st-pill-accent"><%= theme %></span>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="st-stats-grid st-reveal">
+          <% storyData.stats.forEach((stat) => { %>
+            <div class="st-stat-card">
+              <span class="st-stat-num"><%= stat.value %></span>
+              <span class="st-stat-label"><%= stat.label %></span>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 / Characters ── -->
+  <section class="st-section st-section-alt" id="characters">
+    <div class="st-container">
+      <div class="st-section-head st-reveal">
+        <div>
+          <span class="st-eyebrow">02 / Dramatis Personae</span>
+          <h2 class="st-heading">The <em>Characters</em></h2>
+        </div>
+        <p class="st-subcopy"><%= storyData.charactersIntro %></p>
+      </div>
+
+      <div class="st-char-grid">
+        <% storyData.characters.forEach((char) => { %>
+          <article class="st-char-card st-reveal">
+            <div class="st-char-top">
+              <span class="st-char-avatar" aria-hidden="true"><%= char.initials %></span>
+              <div>
+                <h3 class="st-char-name"><%= char.name %></h3>
+                <span class="st-char-role"><%= char.role %></span>
+              </div>
+            </div>
+            <p class="st-char-desc"><%= char.description %></p>
+            <% if (char.traits && char.traits.length) { %>
+              <div class="st-traits">
+                <% char.traits.forEach((trait) => { %>
+                  <span class="st-trait"><%= trait %></span>
+                <% }); %>
+              </div>
+            <% } %>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 / Chapters ── -->
+  <section class="st-section" id="chapters">
+    <div class="st-container">
+      <div class="st-section-head st-reveal">
+        <div>
+          <span class="st-eyebrow">03 / Chapter Index</span>
+          <h2 class="st-heading">Inside the <em>Pages</em></h2>
+        </div>
+        <a
+          href="<%= story.inkittUrl || author.inkittProfile %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="st-btn st-btn-ghost"
+        >
+          Read Full Book ↗
+        </a>
+      </div>
+
+      <div class="st-chapter-list">
+        <% storyData.chapters.forEach((ch, idx) => { %>
+          <% const num = String(idx + 1).padStart(2, '0'); %>
+          <% if (ch.url) { %>
+            <a href="<%= ch.url %>" target="_blank" rel="noopener noreferrer" class="st-chapter-card st-reveal">
+              <span class="st-chap-index"><%= num %></span>
+              <div class="st-chap-body">
+                <div class="st-chap-head">
+                  <h3 class="st-chap-title"><%= ch.title %></h3>
+                  <span class="st-chap-cta">Read ↗</span>
+                </div>
+                <p class="st-chap-teaser"><%= ch.teaser %></p>
+              </div>
+            </a>
+          <% } else { %>
+            <article class="st-chapter-card st-reveal">
+              <span class="st-chap-index"><%= num %></span>
+              <div class="st-chap-body">
+                <div class="st-chap-head">
+                  <h3 class="st-chap-title"><%= ch.title %></h3>
+                </div>
+                <p class="st-chap-teaser"><%= ch.teaser %></p>
+              </div>
+            </article>
+          <% } %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 / Quotes ── -->
+  <section class="st-section st-section-alt" id="quotes">
+    <div class="st-container">
+      <div class="st-section-head st-reveal">
+        <div>
+          <span class="st-eyebrow">04 / Selected Lines</span>
+          <h2 class="st-heading">Echoes From <em>the Book</em></h2>
+        </div>
+      </div>
+
+      <% if (storyData.featuredQuote) { %>
+        <div class="st-quote-feature st-reveal">
+          <blockquote>“<%= storyData.featuredQuote.text %>”</blockquote>
+          <cite>— <%= storyData.featuredQuote.author %></cite>
+        </div>
+      <% } %>
+
+      <div class="st-quotes-grid">
+        <% storyData.quotes.forEach((q) => { %>
+          <article class="st-quote-card st-reveal">
+            <p>“<%= q.text %>”</p>
+            <span><%= q.context %></span>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 / Story Arc / Timeline ── -->
+  <section class="st-section" id="journey">
+    <div class="st-container">
+      <div class="st-section-head st-reveal">
+        <div>
+          <span class="st-eyebrow">05 / Narrative Arc</span>
+          <h2 class="st-heading">The <em>Journey</em></h2>
+        </div>
+        <p class="st-subcopy"><%= storyData.journeyIntro %></p>
+      </div>
+
+      <div class="st-timeline">
+        <% storyData.journey.forEach((step) => { %>
+          <div class="st-tl-item st-reveal">
+            <span class="st-tl-dot" aria-hidden="true"></span>
+            <div class="st-tl-card">
+              <span class="st-tl-stage"><%= step.stage %></span>
+              <h3 class="st-tl-title"><%= step.title %></h3>
+              <p class="st-tl-desc"><%= step.description %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 06 / Ending ── -->
+  <section class="st-ending" id="ending">
+    <div class="st-container st-reveal">
+      <span class="st-eyebrow">06 / Final Note</span>
+      <blockquote class="st-ending-quote">“<%= storyData.ending.quote %>”</blockquote>
+      <p class="st-ending-message"><%= storyData.ending.message %></p>
+      <div class="st-ending-seal"><%= storyData.ending.seal %></div>
+      <div class="st-hero-actions" style="justify-content:center;">
+        <a
+          href="<%= story.inkittUrl || author.inkittProfile %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="st-btn st-btn-primary"
+        >
+          Read on Inkitt ↗
+        </a>
+        <a href="/contact" class="st-btn st-btn-ghost">Send a Reader Note</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Previous / Next Story Switcher ── -->
+  <div class="st-pager">
+    <div class="st-container">
+      <div class="st-pager-grid">
+        <% if (prevStory) { %>
+          <a href="<%= prevStory.route %>" class="st-pager-card">
+            <span class="st-pager-label">← Previous Story</span>
+            <strong class="st-pager-title"><%= prevStory.title %></strong>
+          </a>
+        <% } %>
+        <% if (nextStory) { %>
+          <a href="<%= nextStory.route %>" class="st-pager-card is-next">
+            <span class="st-pager-label">Next Story →</span>
+            <strong class="st-pager-title"><%= nextStory.title %></strong>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Minimal Monograph Footer ── -->
+  <footer class="st-footer-bar">
+    <div class="st-container st-footer-bar-inner">
+      <span>© <%= currentYear %> <%= author.name %></span>
+      <div style="display:flex; flex-wrap:wrap; gap:18px;">
+        <a href="/">Home</a>
+        <a href="/works">All Works</a>
+        <a href="/blog">Journal</a>
+        <a href="<%= author.inkittProfile %>" target="_blank" rel="noopener noreferrer">Inkitt ↗</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    const progress = document.getElementById('stProgress');
+    const links = Array.from(document.querySelectorAll('#stNavLinks a'));
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    function onScroll() {
+      const y = window.scrollY || window.pageYOffset;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) {
+        progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+      }
+      let currentId = sections[0] ? sections[0].id : '';
+      sections.forEach((sec) => {
+        if (y >= sec.offsetTop - 160) currentId = sec.id;
+      });
+      links.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const reveals = document.querySelectorAll('.st-reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+  })();
+</script>
+
+<%- include('partials/footer') %>
