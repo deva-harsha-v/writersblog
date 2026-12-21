@@ -1,32 +1,72 @@
-<footer class="footer-new">
-    <div class="footer-name-banner">
-      <span class="footer-script-name">Deva Harsha</span>
-    </div>
-
-    <div class="footer-labels container">
-      <span class="footer-label-left">Contact</span>
-      <span class="footer-label-right">Follow the Whispers</span>
-    </div>
-
-    <div class="footer-columns container">
-      <div class="footer-col footer-col-left">
-        <p>Tadepalligudem, Andhra Pradesh 534101</p>
-        <p>devaharshaveerla@gmail.com</p>
-        <p>+91 83330 43234</p>
-      </div>
-
-      <div class="footer-col footer-col-right">
-        <a href="#">INSTAGRAM</a>
-        <a href="#">PORTFOLIO</a>
-        <a href="#">INKITT</a>
+  <% if (isStoryPage) { %>
+    <div class="dhv-story-return">
+      <div class="dhv-story-return-inner">
+        <div class="dhv-return-meta">
+          <span class="dhv-return-eyebrow">Visual Story Showcase</span>
+          <strong class="dhv-return-title"><%= typeof story !== 'undefined' && story ? story.title : title %></strong>
+        </div>
+        <div class="dhv-return-actions">
+          <% if (typeof story !== 'undefined' && story && story.inkittUrl) { %>
+            <a href="<%= story.inkittUrl %>" target="_blank" rel="noopener noreferrer" class="dhv-return-btn dhv-return-btn-gold">
+              Read on Inkitt ↗
+            </a>
+          <% } %>
+          <a href="/works" class="dhv-return-btn">← Back to All Works</a>
+          <a href="/contact" class="dhv-return-btn">Contact Author</a>
+        </div>
       </div>
     </div>
+  <% } else { %>
+    <footer class="footer-new">
+      <div class="footer-glow" aria-hidden="true"></div>
 
-    <div class="footer-bottom container">
-      <span>© 2026 by Deva Harsha. All rights reserved.</span>
-    </div>
-  </footer>
+      <div class="footer-top-cta container reveal">
+        <span class="section-tag">Next Chapter</span>
+        <h2>Have a story, film, or collaboration in mind?</h2>
+        <a href="/contact" class="btn btn-gold">Start a Conversation <span aria-hidden="true">→</span></a>
+      </div>
 
-  <script src="/js/main.js"></script>
+      <div class="footer-name-banner" aria-hidden="true">
+        <span class="footer-script-name"><%= author.shortName %></span>
+      </div>
+
+      <div class="footer-grid container">
+        <div class="footer-col">
+          <span class="footer-col-label">Contact</span>
+          <p><%= author.location %></p>
+          <a href="mailto:<%= author.email %>"><%= author.email %></a>
+          <a href="tel:<%= author.phone.replace(/\s+/g, '') %>"><%= author.phone %></a>
+        </div>
+
+        <div class="footer-col footer-col-center">
+          <span class="footer-col-label">Explore</span>
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/works">All Works (<%= siteStats.storiesCount %>)</a>
+          <a href="/blog">Journal</a>
+          <a href="/contact">Contact</a>
+        </div>
+
+        <div class="footer-col footer-col-right">
+          <span class="footer-col-label">Follow the Whispers</span>
+          <% author.socials.forEach((social) => { %>
+            <a
+              href="<%= social.href %>"
+              <% if (social.external) { %>target="_blank" rel="noopener noreferrer"<% } %>
+            >
+              <%= social.label %><% if (social.external) { %> ↗<% } %>
+            </a>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="footer-bottom container">
+        <span>© <%= currentYear %> <%= author.name %>. All rights reserved.</span>
+        <span class="footer-bottom-note">Stories that stay with you.</span>
+      </div>
+    </footer>
+
+    <script src="/js/main.js" defer></script>
+  <% } %>
 </body>
 </html>

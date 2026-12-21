@@ -1,97 +1,195 @@
 <%- include('partials/header') %>
 
-  <!-- ═══════════════ HERO SECTION ═══════════════ -->
+  <!-- ═══════════════ CINEMATIC HERO ═══════════════ -->
   <section class="hero">
-    <!-- Giant background name -->
+    <div class="hero-vignette" aria-hidden="true"></div>
     <h1 class="hero-bg-name" aria-hidden="true">DEVA HARSHA</h1>
 
-    <!-- Foreground photo -->
     <div class="hero-photo-wrap">
-      <img src="/images/mine_.png" alt="Deva Harsha Veerla" class="hero-photo" />
+      <img src="/images/mine_.webp" alt="<%= author.name %>" class="hero-photo" />
     </div>
 
-    <!-- Left tags block -->
-    <div class="hero-tags-block">
-      <span>[ WRITER ]</span>
-      <span>[ DIRECTOR ]</span>
-    </div>
+    <div class="hero-content-grid">
+      <div class="hero-middle">
+        <div class="hero-tags-block">
+          <span>[ Writer ]</span>
+          <span>[ Director ]</span>
+          <span>[ Storyteller ]</span>
+        </div>
 
-    <!-- Right bio block -->
-    <div class="hero-bio-block">
-      <p class="hero-tagline">[ &nbsp; STORIES THAT STAY WITH YOU &nbsp; ]</p>
-      <p class="hero-bio-text">
-        Writing, for me, is a way to explore the beauty and chaos of being human. Through every story, I aim to create worlds that readers can see themselves in — <mark>stories that move</mark>, challenge, and heal.
-      </p>
-      <a href="/works" class="btn btn-dark">Explore My Works</a>
-    </div>
-
-    <!-- Bottom left upcoming -->
-    <div class="hero-upcoming">
-      <span class="upcoming-label">UPCOMING BOOK &nbsp; ↗</span>
-      <strong class="upcoming-title">THE DEEP END</strong>
-    </div>
-  </section>
-
-  <!-- ═══════════════ POPULAR WORKS COMPONENT ═══════════════ -->
-  <section class="featured-works">
-      <div class="container">
-
-          <div class="section-header">
-              <span class="section-tag">MY STORIES</span>
-              <h2>Popular Works</h2>
-              <p>
-                  Stories exploring obsession, love, horror, mystery and the
-                  fragile nature of humanity.
-              </p>
+        <div class="hero-bio-block">
+          <p class="hero-tagline">Stories that stay with you</p>
+          <p class="hero-bio-text">
+            Writing, for me, is a way to explore the beauty and chaos of being human — building worlds where readers meet <mark>obsession, silence, and mercy</mark> face to face.
+          </p>
+          <div class="hero-actions">
+            <a href="/works" class="btn btn-gold">Explore Works</a>
+            <a href="/blog" class="btn btn-outline">Read Journal</a>
           </div>
-
-          <div class="works-grid">
-
-              <div class="work-card">
-                  <img src="/images/thepreservationist.png" alt="The Preservationist">
-                  <div class="work-content">
-                      <span class="genre">Psychological Thriller</span>
-                      <h3>The Preservationist</h3>
-                      <p>
-                          A chilling tale of a man who believes beauty should be
-                          preserved forever, no matter the cost.
-                      </p>
-                  </div>
-              </div>
-
-              <div class="work-card">
-                  <img src="/images/whispersinthedark.png" alt="Whispers in the Dark">
-                  <div class="work-content">
-                      <span class="genre">Horror Mystery</span>
-                      <h3>Whispers in the Dark</h3>
-                      <p>
-                          Strange voices emerge from the darkness, leading a
-                          young man toward a terrifying truth.
-                      </p>
-                  </div>
-              </div>
-
-              <div class="work-card">
-                  <img src="/images/testedhearts.png" alt="Tested Hearts">
-                  <div class="work-content">
-                      <span class="genre">Romance Drama</span>
-                      <h3>Tested Hearts</h3>
-                      <p>
-                          Love tested by time, distance, sacrifice and destiny.
-                      </p>
-                  </div>
-              </div>
-          </div>
-
-          <div class="works-btn">
-              <a href="/works" class="btn btn-dark">
-                  View All Works
-              </a>
-          </div>
-
+        </div>
       </div>
+
+      <div class="hero-bottom">
+        <a href="/blog/inside-the-deep-end" class="hero-upcoming">
+          <span class="upcoming-label"><%= author.upcoming.label %> ↗</span>
+          <strong class="upcoming-title"><%= author.upcoming.title %></strong>
+        </a>
+
+        <a href="#featured" class="hero-scroll-cue">
+          <span>Scroll</span>
+          <span class="hero-scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
   </section>
 
-  
+  <!-- ═══════════════ GENRE MARQUEE ═══════════════ -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Psychological Thriller</span><span class="dot">✦</span>
+      <span>Romance Drama</span><span class="dot">✦</span>
+      <span>Horror Mystery</span><span class="dot">✦</span>
+      <span>Crime &amp; Action</span><span class="dot">✦</span>
+      <span>Sci-Fi Suspense</span><span class="dot">✦</span>
+      <span>Visual Storytelling</span><span class="dot">✦</span>
+      <span>Psychological Thriller</span><span class="dot">✦</span>
+      <span>Romance Drama</span><span class="dot">✦</span>
+      <span>Horror Mystery</span><span class="dot">✦</span>
+      <span>Crime &amp; Action</span><span class="dot">✦</span>
+      <span>Sci-Fi Suspense</span><span class="dot">✦</span>
+      <span>Visual Storytelling</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STATS BAND ═══════════════ -->
+  <section class="stats-band" aria-label="Portfolio highlights">
+    <div class="container">
+      <div class="stats-band-grid reveal">
+        <div class="stat-tile">
+          <strong><%= siteStats.storiesCount %></strong>
+          <span>Visual Story Worlds</span>
+        </div>
+        <div class="stat-tile">
+          <strong><%= siteStats.chaptersCount %>+</strong>
+          <span>Chapters Written</span>
+        </div>
+        <div class="stat-tile">
+          <strong><%= siteStats.genresCount %></strong>
+          <span>Distinct Genres</span>
+        </div>
+        <div class="stat-tile">
+          <strong>01</strong>
+          <span>Upcoming Novel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURED WORKS ═══════════════ -->
+  <section class="featured-works" id="featured">
+    <div class="container">
+      <div class="section-header-row reveal">
+        <div>
+          <span class="section-tag">Selected Stories</span>
+          <h2 class="section-heading">Popular <em>Works</em></h2>
+        </div>
+        <p class="section-lead">
+          Cinematic narratives exploring obsession, love, horror, mystery, and the fragile architecture of human choices.
+        </p>
+      </div>
+
+      <div class="works-grid">
+        <% featuredStories.forEach((story) => { %>
+          <article class="work-card reveal">
+            <a href="<%= story.route %>" class="work-card-media" aria-label="Open <%= story.title %>">
+              <img src="<%= story.cover %>" alt="<%= story.title %> cover" loading="lazy" />
+              <div class="work-card-badges">
+                <span class="badge-pill gold">Featured</span>
+                <span class="badge-pill"><%= story.chapters %> Ch.</span>
+              </div>
+            </a>
+            <div class="work-content">
+              <span class="genre"><%= story.genre %></span>
+              <h3><a href="<%= story.route %>"><%= story.title %></a></h3>
+              <p><%= story.excerpt %></p>
+              <div class="work-actions">
+                <a href="<%= story.route %>" class="read-link">Visual Story <span aria-hidden="true">→</span></a>
+                <% if (story.inkittUrl) { %>
+                  <a href="<%= story.inkittUrl %>" target="_blank" rel="noopener noreferrer" class="read-link-subtle">Inkitt ↗</a>
+                <% } else { %>
+                  <span class="read-link-subtle"><%= story.year %></span>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+
+      <div class="works-btn reveal">
+        <a href="/works" class="btn btn-dark">View All <%= siteStats.storiesCount %> Works <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ UPCOMING SPOTLIGHT ═══════════════ -->
+  <section class="spotlight-section">
+    <div class="container">
+      <div class="spotlight-grid">
+        <div class="reveal">
+          <span class="section-tag">Now Writing</span>
+          <h2 class="section-heading">Into <em>The Deep End</em></h2>
+          <blockquote class="spotlight-quote">
+            “<%= author.upcoming.tagline %>”
+          </blockquote>
+          <p class="section-lead" style="margin-bottom: 30px;">
+            An atmospheric supernatural mystery crafted like a wide-angle film — drifting between memory, guilt, and the terrifying quiet below the surface.
+          </p>
+          <a href="/blog/inside-the-deep-end" class="btn btn-gold">Read First Notes <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="spotlight-card reveal">
+          <span class="spotlight-card-label">Upcoming Release · 2027</span>
+          <h3><%= author.upcoming.title %></h3>
+          <p>
+            Follow early chapter drops, character dossiers, and behind-the-scenes craft essays directly in the Writer’s Journal.
+          </p>
+          <div class="spotlight-meta">
+            <span class="tag"><%= author.upcoming.genre %></span>
+            <span class="tag">In Progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ LATEST JOURNAL ENTRIES ═══════════════ -->
+  <section class="journal-preview">
+    <div class="container">
+      <div class="section-header-row reveal">
+        <div>
+          <span class="section-tag">From the Desk</span>
+          <h2 class="section-heading">Latest <em>Journal</em></h2>
+        </div>
+        <a href="/blog" class="btn btn-outline">View All Entries →</a>
+      </div>
+
+      <div class="journal-preview-grid">
+        <% latestPosts.forEach((post) => { %>
+          <article class="blog-card is-vertical reveal">
+            <a href="/blog/<%= post.slug %>" class="blog-card-img">
+              <img src="<%= post.cover %>" alt="<%= post.title %>" loading="lazy" />
+              <span class="tag"><%= post.category %></span>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-meta"><%= post.date %> · <%= post.readTime %></div>
+              <h3><a href="/blog/<%= post.slug %>"><%= post.title %></a></h3>
+              <p><%= post.excerpt %></p>
+              <a href="/blog/<%= post.slug %>" class="read-link">Read Essay <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
 
 <%- include('partials/footer') %>

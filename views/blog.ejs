@@ -1,0 +1,123 @@
+<%- include('partials/header') %>
+
+<div class="page-wrapper">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">Writer’s Journal</span>
+      <h1>Notes, Craft &amp; <em>Dispatches</em></h1>
+      <p class="section-lead">
+        Essays on thriller architecture, emotional storytelling, worldbuilding experiments, and early looks at upcoming novels.
+      </p>
+    </div>
+  </section>
+
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-layout">
+
+        <div class="blog-list">
+          <% if (activeCategory || activeTag || searchQuery) { %>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line);">
+              <span style="font-family:var(--mono); font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold-light);">
+                Showing <%= filteredPosts.length %> <%= filteredPosts.length === 1 ? 'entry' : 'entries' %>
+                <% if (activeCategory) { %> · Category: <%= activeCategory %><% } %>
+                <% if (activeTag) { %> · Tag: <%= activeTag %><% } %>
+                <% if (searchQuery) { %> · Search: “<%= searchQuery %>”<% } %>
+              </span>
+              <a href="/blog" class="read-link-subtle">Clear filters ×</a>
+            </div>
+          <% } %>
+
+          <% if (filteredPosts.length === 0) { %>
+            <div class="empty-state">
+              <h3>No journal entries matched</h3>
+              <p>Try another keyword or clear your active filter to browse every dispatch.</p>
+              <a href="/blog" class="btn btn-gold">View All Entries</a>
+            </div>
+          <% } else { %>
+            <% filteredPosts.forEach((post) => { %>
+              <article class="blog-card reveal">
+                <a href="/blog/<%= post.slug %>" class="blog-card-img">
+                  <img src="<%= post.cover %>" alt="<%= post.title %>" loading="lazy" />
+                  <span class="tag"><%= post.category %></span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-meta"><%= post.date %> · <%= post.readTime %></div>
+                  <h3><a href="/blog/<%= post.slug %>"><%= post.title %></a></h3>
+                  <p><%= post.excerpt %></p>
+                  <div class="work-actions">
+                    <a href="/blog/<%= post.slug %>" class="read-link">Read Full Entry <span aria-hidden="true">→</span></a>
+                    <span class="read-link-subtle"><%= post.tags[0] %></span>
+                  </div>
+                </div>
+              </article>
+            <% }); %>
+          <% } %>
+        </div>
+
+        <aside class="blog-sidebar">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Search Journal</h2>
+            <form action="/blog" method="GET" class="search-bar">
+              <input
+                type="search"
+                name="q"
+                value="<%= searchQuery %>"
+                placeholder="Search essays, themes..."
+                aria-label="Search journal posts"
+              />
+              <button type="submit" aria-label="Search">→</button>
+            </form>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Categories</h2>
+            <ul class="category-list">
+              <li>
+                <a href="/blog" class="<%= !activeCategory ? 'is-active' : '' %>">All Entries</a>
+                <span><%= blogPosts.length %></span>
+              </li>
+              <% blogCategories.forEach((cat) => { %>
+                <li>
+                  <a
+                    href="/blog?category=<%= encodeURIComponent(cat.name) %>"
+                    class="<%= activeCategory.toLowerCase() === cat.name.toLowerCase() ? 'is-active' : '' %>"
+                  >
+                    <%= cat.name %>
+                  </a>
+                  <span><%= cat.count %></span>
+                </li>
+              <% }); %>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Topics</h2>
+            <div class="tags-cloud">
+              <% blogTags.forEach((tag) => { %>
+                <a
+                  href="/blog?tag=<%= encodeURIComponent(tag) %>"
+                  class="tag-pill <%= activeTag.toLowerCase() === tag.toLowerCase() ? 'is-active' : '' %>"
+                >
+                  <%= tag %>
+                </a>
+              <% }); %>
+            </div>
+          </div>
+
+          <div class="sidebar-widget" style="border-color: var(--line-gold);">
+            <span class="section-tag">Upcoming</span>
+            <h2 class="widget-title" style="border:none; padding-bottom:0; margin-bottom:10px;"><%= author.upcoming.title %></h2>
+            <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:18px;">
+              <%= author.upcoming.tagline %>
+            </p>
+            <a href="/blog/inside-the-deep-end" class="btn btn-gold btn-sm">Read Teaser →</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

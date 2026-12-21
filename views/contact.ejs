@@ -1,0 +1,132 @@
+<%- include('partials/header') %>
+
+<div class="page-wrapper">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">Get in Touch</span>
+      <h1>Let’s Write the Next <em>Chapter</em></h1>
+      <p class="section-lead">
+        Reach out for screenplay adaptations, book collaborations, publishing inquiries, speaking requests, or simply to share what stayed with you after reading.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-info-card reveal">
+          <div class="contact-info-item">
+            <span>Direct Email</span>
+            <a href="mailto:<%= author.email %>"><%= author.email %></a>
+          </div>
+
+          <div class="contact-info-item">
+            <span>Phone / WhatsApp</span>
+            <a href="tel:<%= author.phone.replace(/\s+/g, '') %>"><%= author.phone %></a>
+          </div>
+
+          <div class="contact-info-item">
+            <span>Studio Base</span>
+            <p><%= author.location %></p>
+          </div>
+
+          <div class="contact-info-item">
+            <span>Response Window</span>
+            <p>Usually within 24–48 hours</p>
+          </div>
+
+          <div class="contact-topics">
+            <span class="tag">Collaborations</span>
+            <span class="tag">Film &amp; Rights</span>
+            <span class="tag">Reader Notes</span>
+            <span class="tag">Press</span>
+          </div>
+        </div>
+
+        <div class="contact-form-card reveal">
+          <div
+            id="contactStatus"
+            class="form-status <%= formSuccess ? 'is-success' : (Object.keys(formErrors).length ? 'is-error' : '') %>"
+            role="status"
+            aria-live="polite"
+            <%= (!formSuccess && !Object.keys(formErrors).length) ? 'hidden' : '' %>
+          >
+            <% if (formSuccess) { %>
+              Your note has been delivered. Deva will reply soon.
+            <% } else if (Object.keys(formErrors).length) { %>
+              Please check the highlighted fields and try again.
+            <% } %>
+          </div>
+
+          <form id="contactForm" action="/contact" method="POST" novalidate>
+            <!-- Honeypot spam trap -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group <%= formErrors.name ? 'has-error' : '' %>">
+                <label for="contactName">Your Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  placeholder="Aarav Sharma"
+                  value="<%= formData.name || '' %>"
+                  required
+                />
+                <span class="field-error" data-error-for="name"><%= formErrors.name || '' %></span>
+              </div>
+
+              <div class="form-group <%= formErrors.email ? 'has-error' : '' %>">
+                <label for="contactEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  placeholder="you@example.com"
+                  value="<%= formData.email || '' %>"
+                  required
+                />
+                <span class="field-error" data-error-for="email"><%= formErrors.email || '' %></span>
+              </div>
+            </div>
+
+            <div class="form-group <%= formErrors.subject ? 'has-error' : '' %>">
+              <label for="contactSubject">Subject</label>
+              <input
+                type="text"
+                id="contactSubject"
+                name="subject"
+                placeholder="Collaboration, story rights, or reader note"
+                value="<%= formData.subject || '' %>"
+                required
+              />
+              <span class="field-error" data-error-for="subject"><%= formErrors.subject || '' %></span>
+            </div>
+
+            <div class="form-group <%= formErrors.message ? 'has-error' : '' %>">
+              <label for="contactMessage">Message</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                placeholder="Tell me what you have in mind..."
+                required
+              ><%= formData.message || '' %></textarea>
+              <span class="field-error" data-error-for="message"><%= formErrors.message || '' %></span>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width: 100%;">
+              Send Message <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

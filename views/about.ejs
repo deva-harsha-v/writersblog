@@ -4,41 +4,67 @@
   <section class="about-section-prime">
     <div class="container">
       <div class="about-grid-prime">
-        
-        <div class="about-col-left">
-          <p class="section-tag">About Me</p>
-          <h2 class="section-heading-prime">
-            We Develop &amp; Create Future.<br />
-            <em>Stop Dreaming,</em> Start Doing.
-          </h2>
-          
+
+        <div class="about-col-left reveal">
+          <span class="section-tag">About the Author</span>
+          <h1 class="section-heading-prime">
+            Stories Born in<br />
+            <em>Silence,</em> Built to Stay.
+          </h1>
+
           <div class="author-display-card">
-            <div class="portrait-frame">
-              <img src="/images/mine.jpeg" alt="Deva Harsha Veerla" />
+            <div class="portrait-frame" style="background: radial-gradient(circle at 50% 30%, rgba(212, 162, 68, 0.16), #0d0b09 75%);">
+              <img src="/images/mine_.webp" alt="<%= author.name %>" />
             </div>
             <div class="portrait-caption-prime">
-              <strong>Deva Harsha Veerla</strong>
-              <span>Author &amp; Creative Director</span>
+              <strong><%= author.name %></strong>
+              <span><%= author.role %></span>
             </div>
-          </div>
-        </div>
-        
-        <div class="about-col-right">
-          <div class="book-fan-deck">
-            <img class="deck-book book-pos-1" src="/images/thepreservationist.png" alt="The Preservationist Book Cover" />
-            <img class="deck-book book-pos-2" src="/images/whispersinthedark.png" alt="Whispers in the Dark Book Cover" />
-            <img class="deck-book book-pos-3" src="/images/testedhearts.png" alt="Tested Hearts Book Cover" />
-          </div>
-          
-          <div class="narrative-content-block">
-            <p class="about-text-lead">
-              Writing, for me, is an exploration of the lines dividing imagination and reality. 
-            </p>
-            <p class="about-text-body">
-              I'm Deva Harsha Veerla, a writer and storyteller passionate about creating worlds that feel real, emotional, and immersive. From psychological thrillers like The Preservationist to supernatural mysteries such as The Deep End, my stories explore fear, love, obsession, sacrifice, and the hidden depths of the human mind. Whether through horror, romance, or suspense, I strive to create narratives that stay with readers long after the final page, offering experiences that are both thought-provoking and unforgettable.            </p>
           </div>
         </div>
 
+        <div class="about-col-right reveal">
+          <div class="book-fan-deck" aria-label="Featured book covers">
+            <a href="/preservationist"><img class="deck-book book-pos-1" src="/images/thepreservationist.webp" alt="The Preservationist Book Cover" /></a>
+            <a href="/whispers-in-the-dark"><img class="deck-book book-pos-2" src="/images/whispersinthedark.webp" alt="Whispers in the Dark Book Cover" /></a>
+            <a href="/tested-hearts"><img class="deck-book book-pos-3" src="/images/testedhearts.webp" alt="Tested Hearts Book Cover" /></a>
+          </div>
+
+          <div class="narrative-content-block">
+            <p class="about-text-lead">
+              Writing, for me, is an exploration of the thin line dividing imagination from the truths we try to hide.
+            </p>
+            <p class="about-text-body">
+              I’m <%= author.name %>, a writer and storyteller based in <%= author.city %>, passionate about crafting worlds that feel cinematic, emotional, and unforgettably real.
+            </p>
+            <p class="about-text-body">
+              From psychological thrillers like <em>The Preservationist</em> and <em>Whispers in the Dark</em> to raw romance like <em>Tested Hearts</em> and upcoming supernatural mysteries such as <em>The Deep End</em>, every story chases fear, obsession, sacrifice, and the quiet resilience of the human heart.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; padding-top:12px;">
+              <a href="/works" class="btn btn-gold">Browse All Works →</a>
+              <a href="/contact" class="btn btn-outline">Work With Me</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pillars-grid reveal">
+        <div class="pillar-card">
+          <span class="pillar-num">01 / Character</span>
+          <h3>Obsession Over Spectacle</h3>
+          <p>Every twist hits harder when it grows out of a believable human flaw — grief, loyalty, pride, or fear of letting go.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">02 / Direction</span>
+          <h3>Cinematic Pacing</h3>
+          <p>Chapters are staged like film frames: atmospheric openings, sharp silences, visual motifs, and endings that echo past the final line.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">03 / Range</span>
+          <h3>Genre Without Walls</h3>
+          <p>Whether writing campus horror, crime thrillers, sci-fi loops, or slow-burn romance, the emotional pulse always stays center stage.</p>
+        </div>
       </div>
     </div>
   </section>

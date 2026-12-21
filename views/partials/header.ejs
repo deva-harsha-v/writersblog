@@ -3,39 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deva Harsha Veerla — Writer & Author</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <title><%= title ? `${title} — ${author.name}` : `${author.name} — Writer & Director` %></title>
+  <meta name="description" content="<%= pageDescription %>" />
+  <meta property="og:title" content="<%= title ? `${title} — ${author.name}` : author.name %>" />
+  <meta property="og:description" content="<%= pageDescription %>" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <% if (isStoryPage) { %>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <% if (storyCss) { %>
+      <link rel="stylesheet" href="<%= storyCss %>" />
+    <% } %>
+    <link rel="stylesheet" href="/css/story-chrome.css" />
+  <% } else { %>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  <% } %>
 </head>
-<body>
+<body class="<%= isStoryPage ? 'dhv-story-body' : 'dhv-site-body' %>" data-page="<%= currentPage %>">
+  <% if (isStoryPage) { %>
+    <!-- Floating collision-free back dock for story micro-sites -->
+    <div class="dhv-story-dock" role="navigation" aria-label="Portfolio navigation">
+      <a href="/works" class="dhv-dock-link">
+        <span aria-hidden="true">←</span> All Works
+      </a>
+      <span class="dhv-dock-sep" aria-hidden="true"></span>
+      <a href="/" class="dhv-dock-link dhv-dock-home">Home</a>
+      <% if (typeof story !== 'undefined' && story && story.inkittUrl) { %>
+        <span class="dhv-dock-sep" aria-hidden="true"></span>
+        <a href="<%= story.inkittUrl %>" target="_blank" rel="noopener noreferrer" class="dhv-dock-link dhv-dock-inkitt">
+          Read on Inkitt <span aria-hidden="true">↗</span>
+        </a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <nav class="navbar">
-    <div class="nav-logo-mark">
-      <a href="/">
-        <svg width="36" height="36" viewBox="0 0 221 205" xmlns="http://www.w3.org/2000/svg" id="hero-logo-mark">
+    <nav class="navbar" id="siteNavbar" aria-label="Primary navigation">
+      <a href="/" class="nav-logo-mark" aria-label="<%= author.name %> — Home">
+        <svg width="34" height="34" viewBox="0 0 221 205" xmlns="http://www.w3.org/2000/svg" id="hero-logo-mark">
           <use href="/images/logo.svg#v-logo" fill="currentColor" />
         </svg>
+        <span class="nav-logo-text">DHV</span>
       </a>
-    </div>
 
-    <ul class="nav-links">
-      <li><a href="/">[ HOME ]</a></li>
-      <li><a href="/about">[ ABOUT ]</a></li>
-      <li><a href="/works">[ WORKS ]</a></li>
-      <li><a href="/blog">[ BLOG ]</a></li>
-      <li><a href="/contact">[ CONTACT ]</a></li>
-    </ul>
-  </nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Home</a></li>
+        <li><a href="/about" class="<%= currentPage === 'about' ? 'active' : '' %>">About</a></li>
+        <li><a href="/works" class="<%= currentPage === 'works' ? 'active' : '' %>">Works</a></li>
+        <li><a href="/blog" class="<%= currentPage === 'blog' ? 'active' : '' %>">Journal</a></li>
+        <li><a href="/contact" class="<%= currentPage === 'contact' ? 'active' : '' %> nav-cta">Contact</a></li>
+      </ul>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  <% } %>
