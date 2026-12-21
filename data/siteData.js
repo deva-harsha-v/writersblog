@@ -7,6 +7,7 @@ const author = {
   city: 'Tadepalligudem, AP',
   phone: '+91 83330 43234',
   inkittProfile: 'https://www.inkitt.com/devaharsha',
+  instagramProfile: 'https://www.instagram.com/written.by.deva',
   upcoming: {
     label: 'Latest Ongoing',
     title: 'The Last Knights',
@@ -18,7 +19,7 @@ const author = {
       'When an unexplained infection breaks a city in hours, five friends barricade inside an ancient museum — only to discover something far older waking beneath its halls.'
   },
   socials: [
-    { label: 'Instagram', href: 'https://www.instagram.com/', external: true },
+    { label: 'Instagram', href: 'https://www.instagram.com/written.by.deva', external: true },
     { label: 'Inkitt', href: 'https://www.inkitt.com/devaharsha', external: true },
     { label: 'Works', href: '/works', external: false }
   ]
